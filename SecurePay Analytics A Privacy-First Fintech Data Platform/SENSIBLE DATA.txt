@@ -1,0 +1,6 @@
+Entidad	Campo	Riesgo	Técnica de Privacidad
+Clientes	Nombre, Apellido	PII Directo	Masking (Solo iniciales)
+Clientes	Documento Identidad (DNI/Passport)	PII Sensible	Hashing (SHA-256)
+Clientes	Email	PII Directo	Partial Masking (a****@mail.com)
+Transacciones	IBAN / Número Cuenta	Datos Financieros	Tokenización/Masking
+Transacciones	Monto, Fecha, Categoría	Baja (Analítico)	Acceso Plano

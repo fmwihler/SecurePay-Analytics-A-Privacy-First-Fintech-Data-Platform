@@ -1,0 +1,23 @@
+{{ config(materialized='table') }} -- Esto se guardará como tabla física para ser más rápida
+
+WITH customers AS (
+    SELECT * FROM {{ ref('stg_customers') }}
+),
+
+transactions AS (
+    SELECT * FROM {{ ref('stg_transactions') }}
+)
+
+SELECT
+    t.transaction_id,
+    t.customer_hash_id,
+    c.country,            -- Traemos el país del cliente para análisis geográfico
+    t.amount,
+    t.transaction_date,
+    t.product_category
+FROM transactions t
+LEFT JOIN customers c 
+    ON t.customer_hash_id = c.customer_hash_id
+-- Al usar LEFT JOIN con stg_customers, automáticamente filtramos 
+-- a los que no dieron consentimiento (GDPR), porque ya los quitamos en el paso anterior.
+WHERE c.customer_hash_id IS NOT NULL

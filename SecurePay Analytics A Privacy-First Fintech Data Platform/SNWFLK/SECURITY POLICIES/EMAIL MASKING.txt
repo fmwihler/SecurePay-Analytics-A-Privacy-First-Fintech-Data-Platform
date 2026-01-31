@@ -1,0 +1,6 @@
+USE ROLE SYSADMIN;
+USE DATABASE SECUREPAY_RAW;
+USE SCHEMA CORE;
+
+-- Aplicamos la política a la columna email
+ALTER TABLE customers MODIFY COLUMN email SET MASKING POLICY email_mask;

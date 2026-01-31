@@ -1,0 +1,34 @@
+-- 1. Garantizar que el Analista pueda usar el cómputo (como SECURITYADMIN)
+USE ROLE SECURITYADMIN;
+GRANT USAGE ON WAREHOUSE SECUREPAY_TRANSFORM_WH TO ROLE SECUREPAY_ANALYST_FR;
+
+-- ========================================================
+-- TEST 1: VISTA COMO "PRIVACY ENGINEER" (SYSADMIN)
+-- ========================================================
+USE ROLE SYSADMIN;
+USE WAREHOUSE SECUREPAY_TRANSFORM_WH;
+
+SELECT 
+    customer_id, 
+    email, 
+    tax_id, 
+    'SOY EL ADMIN - VEO TODO' as status 
+FROM SECUREPAY_RAW.CORE.CUSTOMERS 
+LIMIT 100;
+
+
+-- ========================================================
+-- TEST 2: VISTA COMO "BUSINESS ANALYST" (RESTRINGIDO)
+-- ========================================================
+USE ROLE SECUREPAY_ANALYST_FR;
+-- Nota: Como Analista, el contexto de DB/Schema debería ser el mismo
+USE DATABASE SECUREPAY_RAW;
+USE SCHEMA CORE;
+
+SELECT 
+    customer_id, 
+    email, 
+    tax_id, 
+    'SOY EL ANALISTA - PROTEGIDO' as status 
+FROM SECUREPAY_RAW.CORE.CUSTOMERS 
+LIMIT 5;

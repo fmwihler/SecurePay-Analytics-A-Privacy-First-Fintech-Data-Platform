@@ -1,0 +1,29 @@
+USE ROLE SYSADMIN;
+USE DATABASE SECUREPAY_RAW;
+CREATE SCHEMA IF NOT EXISTS core;
+USE SCHEMA core;
+
+-- 1. Customers Table (High PII Sensitivity)
+CREATE OR REPLACE TABLE customers (
+    customer_id          STRING,    -- Unique ID (To be pseudonymized)
+    first_name           STRING,    -- PII
+    last_name            STRING,    -- PII
+    email                STRING,    -- PII (Requires Masking)
+    tax_id               STRING,    -- Sensitive PII (Highly Restricted)
+    birth_date           DATE,      -- PII (Age analysis vs Privacy)
+    country              STRING,    -- Used for Row Level Security (GDPR Region)
+    registration_date    TIMESTAMP_NTZ,
+    consent_marketing    BOOLEAN    -- Consent Management (GDPR Compliance)
+);
+
+-- 2. Transactions Table (Financial Sensitivity)
+CREATE OR REPLACE TABLE transactions (
+    transaction_id       STRING,
+    customer_id          STRING,    -- Foreign Key
+    iban_source          STRING,    -- Financial PII (Requires Masking)
+    iban_destination     STRING,    -- Financial PII
+    amount               NUMBER(38, 2),
+    currency             STRING,
+    transaction_type     STRING,
+    transaction_date     TIMESTAMP_NTZ
+);

@@ -1,0 +1,59 @@
+================================================================================
+PROJECT: SecurePay Analytics - Privacy-First Fintech Data Platform
+Sectors: Fintech / Data Engineering / Privacy Engineering
+Tech Stack: Snowflake, dbt (data build tool), SQL.
+================================================================================
+
+1. EXECUTIVE SUMMARY
+This project showcases the implementation of a modern data ecosystem for a 
+fictional financial entity ("SecurePay"), built from the ground up following 
+"Privacy by Design" principles. The goal is to construct a data pipeline that 
+is not only performant for analytics but also strictly compliant with global 
+data protection regulations such as GDPR and PCI-DSS.
+
+2. TECHNICAL PRIVACY OBJECTIVES
+* Zero Trust Architecture: Implementing restricted access by default across 
+    all data layers.
+* Separation of Duties (SoD): A robust RBAC (Role-Based Access Control) 
+    hierarchy that decouples security administration from data engineering.
+* Anonymization & Pseudonymization: Leveraging cryptographic hashing and 
+    masking techniques to protect PII (Personally Identifiable Information).
+
+3. KEY PIPELINE FEATURES
+
+A. Snowflake Security & Governance:
+   - Functional RBAC: Roles (Transformer, Analyst, Privacy Officer) designed 
+     with the "Principle of Least Privilege."
+   - Dynamic Data Masking (DDM): Real-time masking policies for sensitive 
+     attributes (Emails, National IDs, IBANs).
+   - Row-Level Security (RLS): Policy-driven record filtering based on the 
+     user's geographic region or business unit.
+   - Object Tagging: Metadata-driven classification of sensitive data 
+     directly within the Snowflake catalog.
+
+B. dbt (Data Build Tool) Orchestration:
+   - Medallion Architecture: 
+     * Bronze (Raw/Restricted Access).
+     * Silver (Privacy Treatment/Hashing/Cleaning).
+     * Gold (Masked Analytical Consumption).
+   - Privacy Macros: Automated SHA-256 hashing for pseudonymizing unique 
+     identifiers during the transformation layer.
+   - Governance Documentation: Utilizing .yml tags to track and audit 
+     PII columns across the lineage.
+
+C. Regulatory Compliance (GDPR Focus):
+   - Right to be Forgotten: Implementation of logical deletion/filtering 
+     logic for users who have revoked consent.
+   - Auditability: Demonstrating access tracking to sensitive data using 
+     Snowflake’s Account Usage and Access History views.
+
+4. DATA MODEL OVERVIEW
+* Clients: Demographics, identity documents, and consent metadata.
+* Transactions: Banking movements, amounts, currencies, and card tokens.
+* Subscriptions: Service plans and billing cycles.
+
+5. BUSINESS IMPACT
+This project serves as a portfolio piece demonstrating that the Data Engineer 
+is capable of balancing business intelligence needs with the legal and ethical 
+obligations of protecting end-user privacy.
+================================================================================

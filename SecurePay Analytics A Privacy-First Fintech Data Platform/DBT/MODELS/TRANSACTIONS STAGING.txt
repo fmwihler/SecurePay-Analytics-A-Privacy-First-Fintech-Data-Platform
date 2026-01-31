@@ -1,0 +1,10 @@
+{{ config(materialized='view') }}
+
+SELECT
+    transaction_id,
+    -- Volvemos a aplicar el HASH al customer_id para poder unirlo con la otra tabla
+    SHA2(customer_id, 256) AS customer_hash_id,
+    amount,
+    transaction_date,
+    product_category
+FROM {{ source('securepay_raw', 'transactions') }}
