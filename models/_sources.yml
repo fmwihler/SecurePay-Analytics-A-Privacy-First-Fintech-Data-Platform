@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: securepay_raw
+    database: SECUREPAY_RAW
+    schema: PUBLIC
+    tables:
+      - name: customers
+      - name: transactions  # <--- Añade esta línea

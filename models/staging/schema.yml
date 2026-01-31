@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Customer model with Pseudonymized identifiers and GDPR consent filtering."
+    columns:
+      - name: customer_hash_id
+        description: "Primary key: SHA-256 Hash of the original Customer ID. Ensures pseudonymization."
+        tests:
+          - unique
+          - not_null
+
+      - name: consent_marketing
+        description: "Privacy Guardrail: Ensures only customers with active marketing consent are processed."
+        tests:
+          - accepted_values:
+              values: [true]
+
+  - name: stg_transactions
+    description: "Transaction records linked to pseudonymized customer IDs."
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_hash_id
+        description: "Foreign key to stg_customers. Used for secure joining without PII exposure."
+        tests:
+          - not_null
